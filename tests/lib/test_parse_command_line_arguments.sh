@@ -249,10 +249,10 @@ test_parse_command_line_arguments_operating_system_success()
 
 test_parse_command_line_arguments_define_invalid_var_name_fail()
 {
-  asserFalse "_parse_command_line_arguments --define"
-  asserFalse "_parse_command_line_arguments --define 123foo=bar"
-  asserFalse "_parse_command_line_arguments --define foo="
-  asserFalse "_parse_command_line_arguments --define =bar"
+  assertFalse "_parse_command_line_arguments --define"
+  assertFalse "_parse_command_line_arguments --define 123foo=bar"
+  assertFalse "_parse_command_line_arguments --define foo="
+  assertFalse "_parse_command_line_arguments --define =bar"
 }
 
 test_parse_command_line_arguments_define_reserved_runtime_variable_fail()

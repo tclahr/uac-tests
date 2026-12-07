@@ -218,21 +218,22 @@ EOF
   assertEquals "_command_collector \"\" \"ls ${__TEST_TEMP_DIR}/uac/artifacts/supported_os_fail.yaml\" \"${__UAC_TEMP_DATA_DIR}/collected/supported_os_fail\" \"supported_os_fail.txt\" false false" "${__test_actual}"
 }
 
-test_parse_artifact_artifacts_invalid_collector_fail()
+test_parse_artifact_artifacts_invalid_collector_success()
 {
-  cat <<EOF >"${__TEST_TEMP_DIR}/uac/artifacts/invalid_collector_fail.yaml"
+  cat <<EOF >"${__TEST_TEMP_DIR}/uac/artifacts/invalid_collector_success.yaml"
 version: 1.0
 artifacts:
   -
     description: example
     supported_os: [ aix, linux, macos, solaris ]
     collector: invalid
-    command: ls "${__TEST_TEMP_DIR}/uac/artifacts/invalid_collector_fail.yaml"
-    output_directory: invalid_collector_fail
-    output_file: invalid_collector_fail.txt
+    command: ls "${__TEST_TEMP_DIR}/uac/artifacts/invalid_collector_success.yaml"
+    output_directory: invalid_collector_success
+    output_file: invalid_collector_success.txt
 EOF
 
-  assertFail "_parse_artifact \"${__TEST_TEMP_DIR}/uac/artifacts/invalid_collector_fail.yaml\""  
+  # an artifact with an invalid collector is skipped, not collected
+  assertNull "`_parse_artifact "${__TEST_TEMP_DIR}/uac/artifacts/invalid_collector_success.yaml"`"
 }
 
 test_parse_artifact_artifacts_global_condition_success()
