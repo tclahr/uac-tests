@@ -65,7 +65,6 @@ setUp()
 {
   __UAC_TOOL_STAT_BIN=""
   __UAC_TOOL_STAT_PARAMS=""
-  __UAC_TOOL_STAT_BTIME=false
   __UAC_TOOL_MD5_BIN=""
   __UAC_TOOL_SHA1_BIN=""
   __UAC_TOOL_SHA256_BIN=""
@@ -96,7 +95,6 @@ test_setup_tools_statx_support()
 
   assertEquals "statx" "${__UAC_TOOL_STAT_BIN}"
   assertNull "${__UAC_TOOL_STAT_PARAMS}"
-  asserTrue "${__UAC_TOOL_STAT_BTIME}"
 
 }
 
@@ -112,23 +110,6 @@ test_setup_tools_stat_support()
 
   assertEquals "stat" "${__UAC_TOOL_STAT_BIN}"
   assertEquals "-c \"0|%N|%i|%A|%u|%g|%s|%X|%Y|%Z|%W\"" "${__UAC_TOOL_STAT_PARAMS}"
-  asserFalse "${__UAC_TOOL_STAT_BTIME}"
-
-}
-
-test_setup_tools_stat_btime_support()
-{
-  # shellcheck disable=SC2329
-  stat()
-  {
-    printf %b "0|/|256|drwxr-xr-x|0|0|142|1708348761|1705923260|1705923260|1678363903"
-  }
-
-  _setup_tools
-
-  assertEquals "stat" "${__UAC_TOOL_STAT_BIN}"
-  assertEquals "-c \"0|%N|%i|%A|%u|%g|%s|%X|%Y|%Z|%W\"" "${__UAC_TOOL_STAT_PARAMS}"
-  asserTrue "${__UAC_TOOL_STAT_BTIME}"
 
 }
 
@@ -140,7 +121,6 @@ test_setup_tools_stat_pl_support()
   if commandExists "perl"; then
     assertEquals "stat.pl" "${__UAC_TOOL_STAT_BIN}"
     assertNull "${__UAC_TOOL_STAT_PARAMS}"
-    asserFalse "${__UAC_TOOL_STAT_BTIME}"
   else
     skipTest "perl not found"
   fi
